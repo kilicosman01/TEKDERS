@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG101 Hazırlık – İngilizce 1 Tek Ders Sınavı</title>
+    <meta name="description" content="ENG101 İngilizce 1 Tek Ders sınavına hazırlık için konu anlatımları, alıştırmalar ve çıkmış sorular.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="menu-left">
+            <div class="hamburger" id="hamburger-btn">☰</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" id="btn-home">🏠 Ana Sayfa</a></li>
+                <li><a href="#" id="btn-all-questions">📋 Çıkmış Sorular</a></li>
+                <li><a href="#" id="btn-vocab-game">🎯 Kelime Ezber</a></li>
+                <li class="dropdown">
+                    <a href="#">📚 Konular ▾</a>
+                    <ul class="dropdown-content">
+                        <!-- JS burayı dolduracak -->
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="logo">ENG101 Hazırlık</div>
+    </nav>
+
+    <!-- İçerik Alanı -->
+    <div class="container">
+
+        <!-- Ana Sayfa (Home) -->
+        <div id="home-section">
+            <div class="hero-section">
+                <h1>ENG101 Tek Ders Sınavı</h1>
+                <p>Kapsamlı konu anlatımları, alıştırmalar ve geçmiş yıllarda çıkmış soruların tamamıyla sınava hazırlan.</p>
+                <div class="stats-row">
+                    <div class="stat-badge">📋 <span>64</span> Çıkmış Soru</div>
+                    <div class="stat-badge">📚 <span>8</span> Konu</div>
+                    <div class="stat-badge">✍️ Alıştırma Testleri</div>
+                    <div class="stat-badge">🎯 Kelime Ezber</div>
+                </div>
+            </div>
+            <div class="topics-grid" id="topics-grid">
+                <!-- JS dolduracak -->
+            </div>
+        </div>
+
+        <!-- Konu Anlatım Kutusu -->
+        <div id="study-section" class="hidden">
+            <div class="study-header">
+                <div class="study-header-icon" id="study-icon">📖</div>
+                <div class="study-header-text">
+                    <h2 id="study-title">Konu Başlığı</h2>
+                    <p id="study-subtitle">İngilizce 1 – Konu Anlatımı</p>
+                </div>
+            </div>
+            <div class="study-body" id="study-content">
+                <!-- JS dolduracak -->
+            </div>
+            <div class="study-actions">
+                <button id="btn-solve-topic" class="action-btn">✍️ Alıştırma Testini Çöz</button>
+                <button id="btn-topic-past" class="action-btn btn-outline">📋 Çıkmış Soruları Çöz</button>
+                <button id="btn-back-home" class="action-btn btn-outline">← Konulara Dön</button>
+            </div>
+        </div>
+
+        <!-- Sınav Kutusu -->
+        <div id="quiz-section" class="hidden">
+            <div class="quiz-header">
+                <h2 id="quiz-title">Çıkmış Sorular</h2>
+                <div class="quiz-meta" id="quiz-meta"></div>
+            </div>
+
+            <div id="questions-container"></div>
+
+            <div class="quiz-actions">
+                <button id="btn-submit" class="action-btn hidden">✅ Cevapları Kontrol Et</button>
+                <button id="btn-retry-wrongs" class="action-btn retry-btn hidden">🔁 Yanlışları Tekrar Çöz</button>
+                <button id="btn-back-from-quiz" class="action-btn btn-outline">← Geri Dön</button>
+            </div>
+            <div id="result-message"></div>
+        </div>
+
+        <!-- Kelime Ezber Bölümü -->
+        <div id="vocab-section" class="hidden">
+            <div class="vocab-header">
+                <div class="vocab-header-icon">🎯</div>
+                <div class="vocab-header-text">
+                    <h2>Kelime Ezber</h2>
+                    <p>Sitedeki tüm kelime ve ifadeleri test et – oyun modunda!</p>
+                </div>
+            </div>
+
+            <!-- Mod Seçimi -->
+            <div id="vocab-mode-select" class="vocab-mode-select">
+                <button class="vocab-mode-btn active" id="vocab-btn-flashcard" data-mode="flashcard">
+                    <span class="vocab-mode-icon">🃏</span>
+                    <span>Flashcard Modu</span>
+                    <small>Kelimeyi gör, anlamını hatırla</small>
+                </button>
+                <button class="vocab-mode-btn" id="vocab-btn-quiz" data-mode="quiz">
+                    <span class="vocab-mode-icon">✅</span>
+                    <span>Quiz Modu</span>
+                    <small>4 şıklı anlam sorusu</small>
+                </button>
+                <button class="vocab-mode-btn" id="vocab-btn-reverse" data-mode="reverse">
+                    <span class="vocab-mode-icon">🔄</span>
+                    <span>Ters Quiz</span>
+                    <small>Türkçe'den İngilizce bul</small>
+                </button>
+            </div>
+
+            <!-- Konu Filtre -->
+            <div class="vocab-filter" id="vocab-filter">
+                <span class="vocab-filter-label">Konu:</span>
+                <div id="vocab-category-btns" class="vocab-category-btns"></div>
+            </div>
+
+            <!-- Flashcard Alanı -->
+            <div id="vocab-flashcard-area" class="vocab-flashcard-area">
+                <div class="vocab-progress-bar-container">
+                    <div class="vocab-progress-bar-fill" id="vocab-progress-fill"></div>
+                </div>
+                <div class="vocab-counter" id="vocab-counter">1 / 20</div>
+                <div class="vocab-card-wrapper">
+                    <div class="vocab-card" id="vocab-card">
+                        <div class="vocab-card-front" id="vocab-card-front">
+                            <div class="vocab-card-label">İngilizce</div>
+                            <div class="vocab-card-word" id="vocab-card-word">word</div>
+                            <div class="vocab-card-hint">Kartı çevirmek için tıkla</div>
+                        </div>
+                        <div class="vocab-card-back" id="vocab-card-back">
+                            <div class="vocab-card-label">Türkçe Anlamı</div>
+                            <div class="vocab-card-meaning" id="vocab-card-meaning">anlam</div>
+                            <div class="vocab-card-category" id="vocab-card-category">Kategori</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vocab-flashcard-actions">
+                    <button class="vocab-nav-btn" id="vocab-prev-btn">← Önceki</button>
+                    <button class="vocab-know-btn" id="vocab-know-btn">✓ Bildim</button>
+                    <button class="vocab-dontknow-btn" id="vocab-dontknow-btn">✗ Bilmiyorum</button>
+                    <button class="vocab-nav-btn" id="vocab-next-btn">Sonraki →</button>
+                </div>
+            </div>
+
+            <!-- Quiz Alanı -->
+            <div id="vocab-quiz-area" class="vocab-quiz-area hidden">
+                <div class="vocab-progress-bar-container">
+                    <div class="vocab-progress-bar-fill" id="vocab-quiz-progress-fill"></div>
+                </div>
+                <div class="vocab-counter" id="vocab-quiz-counter">Soru 1 / 10</div>
+                <div class="vocab-quiz-card" id="vocab-quiz-card">
+                    <div class="vocab-quiz-question" id="vocab-quiz-question"></div>
+                    <div class="vocab-quiz-options" id="vocab-quiz-options"></div>
+                </div>
+                <div class="vocab-quiz-result hidden" id="vocab-quiz-result">
+                    <div class="vocab-result-score" id="vocab-result-score"></div>
+                    <div class="vocab-result-detail" id="vocab-result-detail"></div>
+                    <button class="action-btn" id="vocab-retry-btn">🔄 Tekrar Dene</button>
+                    <button class="action-btn btn-outline" id="vocab-new-quiz-btn">🎲 Yeni Quiz</button>
+                </div>
+            </div>
+
+            <div class="vocab-bottom-actions">
+                <button class="action-btn btn-outline" id="btn-back-from-vocab">← Geri Dön</button>
+                <button class="action-btn" id="vocab-shuffle-btn">🔀 Karıştır</button>
+                <button class="action-btn btn-outline" id="vocab-restart-btn">↺ Baştan Başla</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
